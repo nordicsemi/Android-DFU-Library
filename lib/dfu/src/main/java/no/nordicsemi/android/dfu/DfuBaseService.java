@@ -238,6 +238,15 @@ public abstract class DfuBaseService extends IntentService implements DfuProgres
 	 */
 	public static final String EXTRA_MTU = "no.nordicsemi.android.dfu.extra.EXTRA_MTU";
 	/**
+	 * This property must contain a boolean value.
+	 * <p>
+	 * It is set to true when the MTU was set explicitly using
+	 * {@link DfuServiceInitiator#setMtu(int)}. Legacy DFU requests the MTU only then, as the
+	 * Legacy DFU Packet characteristic accepts at most 20 bytes, unless a custom bootloader
+	 * declares otherwise. Secure DFU requests the MTU from {@link #EXTRA_MTU} always.
+	 */
+	public static final String EXTRA_MTU_EXPLICIT = "no.nordicsemi.android.dfu.extra.EXTRA_MTU_EXPLICIT";
+	/**
 	 * This extra value will be used when MTU request returned with an error. That means, that
 	 * MTU has been requested before and may not be changed again. This value will be used instead.
 	 */

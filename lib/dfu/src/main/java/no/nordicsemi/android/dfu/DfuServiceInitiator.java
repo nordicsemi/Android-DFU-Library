@@ -116,6 +116,7 @@ public final class DfuServiceInitiator {
 	private int numberOfPackets = 12;
 
 	private int mtu = 517;
+	private boolean mtuSetExplicitly = false;
 	private int currentMtu = 23;
 
 	private Parcelable[] legacyDfuUuids;
@@ -433,12 +434,19 @@ public final class DfuServiceInitiator {
 	 * <p>
 	 * Note: Higher (that is greater then 23) MTUs are supported on Lollipop or newer Android
 	 * devices, and on DFU bootloader from SDK 15 or newer (Secure DFU only).
+	 * <p>
+	 * Legacy DFU does not request the MTU by default, as its DFU Packet characteristic accepts
+	 * at most 20 bytes, and writing longer packets makes the transfer hang. It will request the
+	 * MTU only if this method is called, which should be done only for a custom bootloader
+	 * that accepts longer packets.
+	 * See: <a href="https://github.com/nordicsemi/Android-DFU-Library/issues/526">Issue 526</a>
 	 *
 	 * @param mtu the MTU that wil be requested, 0 to disable MTU request.
 	 * @return the builder
 	 */
 	public DfuServiceInitiator setMtu(@IntRange(from = 23, to = 517) final int mtu) {
 		this.mtu = mtu;
+		this.mtuSetExplicitly = true;
 		return this;
 	}
 
@@ -472,6 +480,7 @@ public final class DfuServiceInitiator {
 	 */
 	public DfuServiceInitiator disableMtuRequest() {
 		this.mtu = 0;
+		this.mtuSetExplicitly = false;
 		return this;
 	}
 
@@ -889,6 +898,7 @@ public final class DfuServiceInitiator {
 		intent.putExtra(DfuBaseService.EXTRA_SCAN_DELAY, rebootTime);
 		if (mtu > 0)
 			intent.putExtra(DfuBaseService.EXTRA_MTU, mtu);
+		intent.putExtra(DfuBaseService.EXTRA_MTU_EXPLICIT, mtuSetExplicitly);
 		intent.putExtra(DfuBaseService.EXTRA_CURRENT_MTU, currentMtu);
 		intent.putExtra(DfuBaseService.EXTRA_UNSAFE_EXPERIMENTAL_BUTTONLESS_DFU, enableUnsafeExperimentalButtonlessDfu);
 		//noinspection StatementWithEmptyBody
