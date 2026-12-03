@@ -44,11 +44,11 @@ nordicPublishing {
     POM_ARTIFACT_ID = "dfu"
     POM_NAME = "DFU Library for Android"
     POM_DESCRIPTION = "Device Firmware Update library for Android"
-    POM_URL = "https://github.com/NordicSemiconductor/Android-DFU-Library"
+    POM_URL = "https://github.com/nordicsemi/Android-DFU-Library"
 
-    POM_SCM_URL = "https://github.com/NordicSemiconductor/Android-DFU-Library"
-    POM_SCM_CONNECTION = "scm:git@github.com:NordicSemiconductor/Android-DFU-Library.git"
-    POM_SCM_DEV_CONNECTION = "scm:git@github.com:NordicSemiconductor/Android-DFU-Library.git"
+    POM_SCM_URL = "https://github.com/nordicsemi/Android-DFU-Library"
+    POM_SCM_CONNECTION = "scm:git@github.com:nordicsemi/Android-DFU-Library.git"
+    POM_SCM_DEV_CONNECTION = "scm:git@github.com:nordicsemi/Android-DFU-Library.git"
 
     POM_DEVELOPER_ID = "mag"
     POM_DEVELOPER_NAME = "Mobile Applications Group"

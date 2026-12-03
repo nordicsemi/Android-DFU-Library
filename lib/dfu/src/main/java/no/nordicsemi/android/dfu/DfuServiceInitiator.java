@@ -350,7 +350,7 @@ public final class DfuServiceInitiator {
 	 * is pointless.
 	 * <p>
 	 * This is a feature equivalent to
-	 * <a href="https://github.com/NordicSemiconductor/IOS-Pods-DFU-Library/pull/374">PR #374</a>
+	 * <a href="https://github.com/nordicsemi/IOS-DFU-Library/pull/374">PR #374</a>
 	 * in DFU library for iOS.
 	 * @param force set to true when your bootloader is advertising with an incremented MAC address.
 	 *              By default, in Legacy DFU, the bootloader uses the same MAC address and is
@@ -372,7 +372,7 @@ public final class DfuServiceInitiator {
 	 * It is ignored when Legacy DFU is used.
 	 * <p>
 	 * This feature seems to help in some cases:
-	 * <a href="https://github.com/NordicSemiconductor/Android-DFU-Library/issues/71">#71</a>.
+	 * <a href="https://github.com/nordicsemi/Android-DFU-Library/issues/71">#71</a>.
 	 *
 	 * @return the builder
 	 */
@@ -413,7 +413,7 @@ public final class DfuServiceInitiator {
 	 * The higher the MTU, the faster the data may be sent.
 	 * <p>
 	 * If you encounter problems with high MTU, you may lower the required value using this method.
-	 * See: <a href="https://github.com/NordicSemiconductor/Android-DFU-Library/issues/111">Issue 111</a>
+	 * See: <a href="https://github.com/nordicsemi/Android-DFU-Library/issues/111">Issue 111</a>
 	 * <p>
 	 * To disable requesting MTU, use value 0, or {@link #disableMtuRequest()}.
 	 * <p>

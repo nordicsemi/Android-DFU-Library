@@ -16,7 +16,7 @@ This implementation is compatible with nRF5 SDK only:
 * Secure DFU (SDK 12+)
 
 For updating devices based on nRF Connect SDK or Zephyr, use 
-[nRF Connect Device Manager](https://github.com/NordicSemiconductor/Android-nRF-Connect-Device-Manager/).
+[nRF Connect Device Manager](https://github.com/nordicsemi/Android-nRF-Connect-Device-Manager/).
 
 # Package no.nordicsemi.android.dfu
 

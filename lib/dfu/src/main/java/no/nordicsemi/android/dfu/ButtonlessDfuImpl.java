@@ -135,7 +135,7 @@ import no.nordicsemi.android.error.SecureDfuError;
 				// but reset instead. In that case, Android would assume disconnection after
 				// "supervision timeout" seconds, which may be 5 more seconds.
 				if (shouldScanForBootloader()) {
-					// Why waiting? See: https://github.com/NordicSemiconductor/Android-DFU-Library/issues/444
+					// Why waiting? See: https://github.com/nordicsemi/Android-DFU-Library/issues/444
 					mService.waitFor(500);
 
 					// If the device will use a different address in bootloader mode, there is no

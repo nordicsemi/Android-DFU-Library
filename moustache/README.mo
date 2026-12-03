@@ -13,7 +13,7 @@ The DFU is design to update the firmware of nRF51 or nRF52 Series SoCs having an
 > [!IMPORTANT]
 > The DFU Library can't be used to update firmware developed with the nRF Connect SDK.
 >
-> Use [nRF Connect Device Manager](https://github.com/NordicSemiconductor/Android-nRF-Connect-Device-Manager) instead.
+> Use [nRF Connect Device Manager](https://github.com/nordicsemi/Android-nRF-Connect-Device-Manager) instead.
 
 ## Application
 
@@ -123,7 +123,7 @@ It is compatible with all Bootloader/DFU versions.
 
 See the [documentation](documentation) for more information.
 
-API documentation is located [here](https://nordicsemiconductor.github.io/Android-DFU-Library/html/index.html).
+API documentation is located [here](https://nordicsemi.github.io/Android-DFU-Library/html/index.html).
 
 ## Requirements
 
@@ -160,7 +160,7 @@ DFU Bootloader flashed on.
 This library is fully backwards compatible and supports both the new and legacy DFU.
 The experimental buttonless DFU service from SDK 12 is supported since version 1.1.0.
 Due to the fact, that this experimental service from SDK 12 is not safe, you have to call
-[starter.setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true)](https://github.com/NordicSemiconductor/Android-DFU-Library/blob/release/dfu/src/main/java/no/nordicsemi/android/dfu/DfuServiceInitiator.java#L376)
+[starter.setUnsafeExperimentalButtonlessServiceInSecureDfuEnabled(true)](https://github.com/nordicsemi/Android-DFU-Library/blob/release/dfu/src/main/java/no/nordicsemi/android/dfu/DfuServiceInitiator.java#L376)
 to enable it. Read the method documentation for details. It is recommended to use the Buttonless
 service from SDK 13 (for non-bonded devices, or 14 for bonded).
 Both are supported since DFU Library 1.3.0.
@@ -171,7 +171,7 @@ Check platform folders for mode details about compatibility for each library.
 
 ### iOS version
 
-iOS version of the same library can be found at [IOS-DFU-Library](https://github.com/NordicSemiconductor/IOS-DFU-Library).
+iOS version of the same library can be found at [IOS-DFU-Library](https://github.com/nordicsemi/IOS-DFU-Library).
 
 ### React Native
 
