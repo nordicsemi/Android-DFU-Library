@@ -1,8 +1,10 @@
 plugins {
-    // https://github.com/NordicSemiconductor/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidApplicationComposeConventionPlugin.kt
-    alias(libs.plugins.nordic.application.compose)
-    // https://github.com/NordicSemiconductor/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidHiltConventionPlugin.kt
-    alias(libs.plugins.nordic.hilt)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidApplicationConventionPlugin.kt
+    alias(libs.plugins.nordic.android.application)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/ComposeConventionPlugin.kt
+    alias(libs.plugins.nordic.feature.compose)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/HiltConventionPlugin.kt
+    alias(libs.plugins.nordic.feature.hilt)
 }
 
 if (gradle.startParameter.taskRequests.toString().contains("Release")) {

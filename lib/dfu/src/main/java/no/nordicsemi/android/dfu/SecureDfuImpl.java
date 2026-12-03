@@ -566,7 +566,7 @@ class SecureDfuImpl extends BaseCustomDfuImpl {
 						} catch (final RemoteDfuException e) {
 							// In DFU bootloader from SDK 15.x, 16 and 17 there's a bug, which
 							// prevents executing an object that has already been executed.
-							// See: https://github.com/NordicSemiconductor/Android-DFU-Library/issues/252
+							// See: https://github.com/nordicsemi/Android-DFU-Library/issues/252
 							if (e.getErrorNumber() != SecureDfuError.OPERATION_NOT_PERMITTED) {
 								throw e;
 							}
@@ -664,7 +664,7 @@ class SecureDfuImpl extends BaseCustomDfuImpl {
 						return;
 					} catch (final Throwable tr) {
 						// crash fix
-						// Check https://github.com/NordicSemiconductor/Android-DFU-Library/issues/229
+						// Check https://github.com/nordicsemi/Android-DFU-Library/issues/229
 						loge("Progress lost. Bytes sent: " + mProgressInfo.getBytesSent(), tr);
 						mService.terminateConnection(gatt, DfuBaseService.ERROR_PROGRESS_LOST);
 						return;
@@ -970,7 +970,7 @@ class SecureDfuImpl extends BaseCustomDfuImpl {
 	 *         changed comparing to the previous one. The old bootloader would not work with this new SD
 	 *         so such update is forbidden as it would brick the device.</li>
 	 * </ol>
-	 * See: <a href="https://github.com/NordicSemiconductor/Android-DFU-Library/issues/86">https://github.com/NordicSemiconductor/Android-DFU-Library/issues/86</a>
+	 * See: <a href="https://github.com/nordicsemi/Android-DFU-Library/issues/86">https://github.com/nordicsemi/Android-DFU-Library/issues/86</a>
      *
 	 * @param allowRetry if true service will retry to send the execute command in case of
      *                   INVALID_OBJECT error.

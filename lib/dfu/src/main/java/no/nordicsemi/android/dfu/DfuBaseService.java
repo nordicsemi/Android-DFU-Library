@@ -222,7 +222,7 @@ public abstract class DfuBaseService extends IntentService implements DfuProgres
 	 * It is ignored when Legacy DFU is used.
 	 * <p>
 	 * This feature seems to help in some cases:
-	 * <a href="https://github.com/NordicSemiconductor/Android-DFU-Library/issues/71">#71</a>.
+	 * <a href="https://github.com/nordicsemi/Android-DFU-Library/issues/71">#71</a>.
 	 */
 	public static final String EXTRA_DISABLE_RESUME = "no.nordicsemi.android.dfu.extra.EXTRA_DISABLE_RESUME";
 	/**
@@ -639,7 +639,7 @@ public abstract class DfuBaseService extends IntentService implements DfuProgres
 	 * Thrown when the DFU library lost track of what is going on. Reported number of bytes is
 	 * not equal to the number of bytes sent and due to some other events the library cannot recover.
 	 * <p>
-	 * Check <a href="https://github.com/NordicSemiconductor/Android-DFU-Library/issues/229">Issue 229</a>
+	 * Check <a href="https://github.com/nordicsemi/Android-DFU-Library/issues/229">Issue 229</a>
 	 */
 	public static final int ERROR_PROGRESS_LOST = ERROR_MASK | 0x0F;
 	/**
@@ -683,7 +683,7 @@ public abstract class DfuBaseService extends IntentService implements DfuProgres
 	 * in the app module. This is to make the Dfu module independent from logging tool.
 	 *
 	 * The log levels below are equal to log levels in nRF Logger API library, v 2.0.
-	 * @see https://github.com/NordicSemiconductor/nRF-Logger-API
+	 * @see https://github.com/nordicsemi/nRF-Logger-API
 	 */
 	/**
 	 * Level used just for debugging purposes. It has lowest level
@@ -872,7 +872,7 @@ public abstract class DfuBaseService extends IntentService implements DfuProgres
 			/*
 			Handling the disconnection event here could lead to race conditions, as it also may (most probably will)
 			be delivered to onConnectionStateChange below.
-			See: https://github.com/NordicSemiconductor/Android-DFU-Library/issues/55
+			See: https://github.com/nordicsemi/Android-DFU-Library/issues/55
 
 			Note: This broadcast is now received on all 3 ACL events!
 				  Don't assume DISCONNECT here.
@@ -982,7 +982,7 @@ public abstract class DfuBaseService extends IntentService implements DfuProgres
 			sendLogBroadcast(LOG_LEVEL_INFO, "Service Changed indication received");
 			mConnectionState = STATE_CONNECTED;
 			// Apparently, adding a delay here solves a connectivity issue for micro:bit v1.
-			// See: https://github.com/NordicSemiconductor/Android-DFU-Library/issues/500
+			// See: https://github.com/nordicsemi/Android-DFU-Library/issues/500
 			mHandler.postDelayed(() -> discoverServices(gatt), 1000); // minimum 550 ms
 		}
 

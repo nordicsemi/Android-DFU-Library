@@ -30,25 +30,25 @@
  */
 
 plugins {
-    // Kotlin is used only to build teh documentation using Dokka.
-    alias(libs.plugins.nordic.kotlin.android)
-    // https://github.com/NordicSemiconductor/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidLibraryConventionPlugin.kt
-    alias(libs.plugins.nordic.library)
-    // https://github.com/NordicSemiconductor/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidNexusRepositoryPlugin.kt
-    alias(libs.plugins.nordic.nexus.android)
+    // Kotlin is used only to build the documentation using Dokka.
+    alias(libs.plugins.nordic.kotlin)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidLibraryConventionPlugin.kt
+    alias(libs.plugins.nordic.android.library)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/PublishAndroidConventionPlugin.kt
+    alias(libs.plugins.nordic.publish.android)
 }
 
 group = "no.nordicsemi.android"
 
-nordicNexusPublishing {
+nordicPublishing {
     POM_ARTIFACT_ID = "dfu"
     POM_NAME = "DFU Library for Android"
     POM_DESCRIPTION = "Device Firmware Update library for Android"
-    POM_URL = "https://github.com/NordicSemiconductor/Android-DFU-Library"
+    POM_URL = "https://github.com/nordicsemi/Android-DFU-Library"
 
-    POM_SCM_URL = "https://github.com/NordicSemiconductor/Android-DFU-Library"
-    POM_SCM_CONNECTION = "scm:git@github.com:NordicSemiconductor/Android-DFU-Library.git"
-    POM_SCM_DEV_CONNECTION = "scm:git@github.com:NordicSemiconductor/Android-DFU-Library.git"
+    POM_SCM_URL = "https://github.com/nordicsemi/Android-DFU-Library"
+    POM_SCM_CONNECTION = "scm:git@github.com:nordicsemi/Android-DFU-Library.git"
+    POM_SCM_DEV_CONNECTION = "scm:git@github.com:nordicsemi/Android-DFU-Library.git"
 
     POM_DEVELOPER_ID = "mag"
     POM_DEVELOPER_NAME = "Mobile Applications Group"

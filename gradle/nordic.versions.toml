@@ -1,11 +1,11 @@
 # Versions of Nordic libraries used in this project.
 
-# This is a subset of the Version Catalog available at https://github.com/NordicSemiconductor/Android-Version-Catalog
+# This is a subset of the Version Catalog available at https://github.com/nordicsemi/Nordic-Version-Catalog
 # The version catalog can be updated independently of this project after the release of this library.
 
 [versions]
-blek = "2.0.0-alpha12" # Version 2.0 alpha 13+ uses Environment and requires common in 2.9+.
-common = "2.7.0" # Version 2.8+ increases minSdk to 23.
+blek = "2.0.0-beta12"
+common = "2.12.3"
 
 [libraries]
 # Native Android client for Bluetooth LE.

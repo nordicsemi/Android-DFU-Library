@@ -396,7 +396,7 @@ import no.nordicsemi.android.dfu.internal.scanner.BootloaderScannerFactory;
 		// <strike>The requirement of enabling Service Changed indications manually has been fixed on Android 6.
 		// Now the Android enables Service Changed indications automatically after bonding.</strike>
 		// This no longer works in Android 8 and 8.1:
-		// issue: https://github.com/NordicSemiconductor/Android-DFU-Library/issues/112
+		// issue: https://github.com/nordicsemi/Android-DFU-Library/issues/112
 		if (gatt.getDevice().getBondState() == BluetoothDevice.BOND_BONDED) {
 			final BluetoothGattService genericAttributeService = gatt.getService(GENERIC_ATTRIBUTE_SERVICE_UUID);
 			if (genericAttributeService != null) {
@@ -733,7 +733,7 @@ import no.nordicsemi.android.dfu.internal.scanner.BootloaderScannerFactory;
 		// LLCP Data Length Update procedure, but it is sending 251.
 		// Long packets get rejected by the SoftDevice, so we have to disable MTU request on this device.
 		//
-		// See: https://github.com/NordicSemiconductor/Android-DFU-Library/issues/339
+		// See: https://github.com/nordicsemi/Android-DFU-Library/issues/339
 		//
 		// Note: Perhaps there are other devices with the same issue or perhaps this has been
 		//       fixed on those devices. As we don't can't say apriori which devices have the issue,
@@ -746,7 +746,7 @@ import no.nordicsemi.android.dfu.internal.scanner.BootloaderScannerFactory;
 			if (mtu == 516) {
 				logw("MTU request forced");
 			} else {
-				logw("MTU request disabled for this device. See https://github.com/NordicSemiconductor/Android-DFU-Library/issues/339");
+				logw("MTU request disabled for this device. See https://github.com/nordicsemi/Android-DFU-Library/issues/339");
 				return;
 			}
 		}

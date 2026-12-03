@@ -5,7 +5,7 @@ The DFU Library for Android 4.3+ adds the DFU feature to the Android project.
 ### Features:
 
 * DFU Library version 1.0.0+ supports **Secure DFU** introduced in SDK 12.0.0 and is fully backwards 
-  compatible with all versions of Legacy DFU. For projects based on [nRF Connect SDK](https://www.nordicsemi.com/Products/Development-software/nrf-connect-sdk), use [nRF Connect Device Manager library](https://github.com/NordicSemiconductor/Android-nRF-Connect-Device-Manager) instead.
+  compatible with all versions of Legacy DFU. For projects based on [nRF Connect SDK](https://www.nordicsemi.com/Products/Development-software/nrf-connect-sdk), use [nRF Connect Device Manager library](https://github.com/nordicsemi/Android-nRF-Connect-Device-Manager) instead.
 * Allows to program Application, Soft Device and Bootloader Over-the-Air on the nRF5 Series SoC over 
   Bluetooth Low Energy.
 * Supports ZIP files with Soft Device, Bootloader and Application together.
@@ -235,13 +235,13 @@ DfuServiceInitiator.createDfuNotificationChannel(context);
 
 ### API Documentation
 
-API documentation is located [here](https://nordicsemiconductor.github.io/Android-DFU-Library/html/index.html).
+API documentation is located [here](https://nordicsemi.github.io/Android-DFU-Library/html/index.html).
 
 ### Example
 
-Check the Android projects: [nRF Toolbox](https://github.com/NordicSemiconductor/Android-nRF-Toolbox "nRF Toolbox") 
-or [nRF Beacon](https://github.com/NordicSemiconductor/Android-nRF-Beacon "nRF Beacon") for usage examples.
+Check the Android projects: [nRF Toolbox](https://github.com/nordicsemi/Android-nRF-Toolbox "nRF Toolbox") 
+or [nRF Beacon](https://github.com/nordicsemi/Android-nRF-Beacon "nRF Beacon") for usage examples.
 
 ### Issues
 
-Please, submit all issues to the Android DFU Library [here](https://github.com/NordicSemiconductor/Android-DFU-Library/issues "Issues").
+Please, submit all issues to the Android DFU Library [here](https://github.com/nordicsemi/Android-DFU-Library/issues "Issues").

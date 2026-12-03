@@ -1,7 +1,7 @@
 package no.nordicsemi.android.dfu.profile.scanner.view
 
 import androidx.compose.runtime.Composable
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import no.nordicsemi.android.common.navigation.viewmodel.SimpleNavigationViewModel
 import no.nordicsemi.android.common.scanner.DeviceSelected
 import no.nordicsemi.android.common.scanner.ScannerScreen
