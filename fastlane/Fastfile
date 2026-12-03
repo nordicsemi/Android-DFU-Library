@@ -17,46 +17,14 @@ default_platform(:android)
 
 platform :android do
 
-  desc "Deploy libraries to Nexus."
-  lane :deployNexus do
-    gradle(task: "publish")
-    gradle(task: "releaseStagingRepositories")
-  end
-
-  desc "Deploy a new version to the Google Play"
-  lane :deploy do
-    gradle(task: "clean assembleRelease")
-    gradle(task: "test")
-    upload_to_play_store
-  end
-
-  desc "Deploy build to Alpha channel."
-  lane :deployAlpha do
+  desc "Deploy build to Internal channel. With dry_run:true the bundle is only validated by Google Play."
+  lane :deployInternal do |options|
     gradle(task: "clean bundleRelease")
-    gradle(task: "test")
     upload_to_play_store(
-      track: 'alpha',
-      aab: 'app/build/outputs/bundle/release/app-release.aab'
+      track: 'internal',
+      aab: 'app/build/outputs/bundle/release/app-release.aab',
+      validate_only: options[:dry_run].to_s == "true"
     )
   end
 
-  desc "Deploy build to Beta channel."
-    lane :deployBeta do
-      gradle(task: "clean bundleRelease")
-      gradle(task: "test")
-      upload_to_play_store(
-        track: 'beta',
-        aab: 'app/build/outputs/bundle/release/app-release.aab'
-      )
-  end
-
-  desc "Deploy build to internal channel."
-    lane :deployInternal do
-      gradle(task: "clean bundleRelease")
-      gradle(task: "test")
-      upload_to_play_store(
-        track: 'internal',
-        aab: 'app/build/outputs/bundle/release/app-release.aab'
-      )
-  end
 end

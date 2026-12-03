@@ -14,6 +14,7 @@ keystore
 keystore.encrypted
 sec.gpg
 fastlane-api.json
+*.asc
 
 # Files for the ART/Dalvik VM
 *.dex
@@ -150,3 +151,6 @@ fabric.properties
 !/gradle/wrapper/gradle-wrapper.jar
 
 # End of https://www.toptal.com/developers/gitignore/api/androidstudio
+
+# Kotlin Gradle plugin
+.kotlin
