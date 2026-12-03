@@ -42,10 +42,11 @@ Link format: ```https://www.nordicsemi.com/dfu/?file=link_to_file```
 The *lib_dfu* module contains the source code of the DFU library for Android.
 
 The DFU library is available on Maven Central repository. Add it to your project by
-adding the following dependency:
+adding the following dependency, replacing `<VERSION>` with the latest version, shown in the badge
+at the top:
 
 ```Groovy
-implementation 'no.nordicsemi.android:dfu:2.11.0'
+implementation 'no.nordicsemi.android:dfu:<VERSION>'
 ```
 
 Latest version targeting API lower than 31 is 1.11.1.
