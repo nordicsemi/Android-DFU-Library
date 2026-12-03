@@ -14,6 +14,7 @@ pluginManagement {
                 includeGroupAndSubgroups("com.gradle")
                 includeGroupAndSubgroups("no.nordicsemi")
                 includeGroupAndSubgroups("org.jetbrains")
+                includeGroupAndSubgroups("org.spdx")
             }
         }
         mavenCentral()
@@ -37,7 +38,7 @@ dependencyResolutionManagement {
     versionCatalogs {
         // Use Nordic Gradle Version Catalog with common external libraries versions.
         create("libs") {
-            from("no.nordicsemi.android.gradle:version-catalog:2.11.3-1")
+            from("no.nordicsemi.gradle:version-catalog:3.4")
         }
         // Fixed versions for Nordic libraries.
         create("nordic") {
@@ -45,7 +46,7 @@ dependencyResolutionManagement {
         }
         // Nordic Version Catalog is released after library releases, so cannot be used internally in libs.
         // create("nordic") {
-        //    from("no.nordicsemi.android:version-catalog:2025.10.00")
+        //    from("no.nordicsemi.android:version-catalog:2026.12.00")
         // }
     }
 }

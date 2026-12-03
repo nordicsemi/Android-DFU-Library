@@ -30,17 +30,17 @@
  */
 
 plugins {
-    // Kotlin is used only to build teh documentation using Dokka.
-    alias(libs.plugins.nordic.kotlin.android)
-    // https://github.com/NordicSemiconductor/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidLibraryConventionPlugin.kt
-    alias(libs.plugins.nordic.library)
-    // https://github.com/NordicSemiconductor/Android-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidNexusRepositoryPlugin.kt
-    alias(libs.plugins.nordic.nexus.android)
+    // Kotlin is used only to build the documentation using Dokka.
+    alias(libs.plugins.nordic.kotlin)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/AndroidLibraryConventionPlugin.kt
+    alias(libs.plugins.nordic.android.library)
+    // https://github.com/nordicsemi/Nordic-Gradle-Plugins/blob/main/plugins/src/main/kotlin/PublishAndroidConventionPlugin.kt
+    alias(libs.plugins.nordic.publish.android)
 }
 
 group = "no.nordicsemi.android"
 
-nordicNexusPublishing {
+nordicPublishing {
     POM_ARTIFACT_ID = "dfu"
     POM_NAME = "DFU Library for Android"
     POM_DESCRIPTION = "Device Firmware Update library for Android"
