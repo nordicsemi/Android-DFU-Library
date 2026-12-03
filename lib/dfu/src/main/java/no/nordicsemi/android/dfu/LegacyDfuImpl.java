@@ -172,8 +172,12 @@ import no.nordicsemi.android.error.LegacyDfuError;
 		logw("Legacy DFU bootloader found");
 		mProgressInfo.setProgress(DfuBaseService.PROGRESS_STARTING);
 
-		// Let's request the MTU requested by the user. It may be that a lower MTU will be used.
-		if (intent.hasExtra(DfuBaseService.EXTRA_MTU) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+		// The DFU Packet characteristic in Legacy DFU accepts at most 20 bytes, and the packets are
+		// written without response, so a longer one would hang the transfer without any error.
+		// The MTU is requested only when the user has set it explicitly, e.g. for a custom bootloader.
+		// It may be that a lower MTU will be used.
+		if (intent.getBooleanExtra(DfuBaseService.EXTRA_MTU_EXPLICIT, false)
+				&& intent.hasExtra(DfuBaseService.EXTRA_MTU) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 			final int requiredMtu = intent.getIntExtra(DfuBaseService.EXTRA_MTU, 517);
 			logi("Requesting MTU = " + requiredMtu);
 			requestMtu(requiredMtu);
