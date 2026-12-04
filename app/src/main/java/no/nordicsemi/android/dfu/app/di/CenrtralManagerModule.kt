@@ -27,8 +27,9 @@ abstract class CentralManagerModule {
             @ApplicationContext context: Context,
         ): NativeAndroidEnvironment = NativeAndroidEnvironment.getInstance(
             context = context,
-            // The BLUETOOTH_SCAN permission is declared without the neverForLocation flag.
-            isNeverForLocationFlagSet = false,
+            // The BLUETOOTH_SCAN permission is declared (in the Nordic Common Library) with the
+            // neverForLocation flag, so the Location permission is not needed on Android 12+.
+            isNeverForLocationFlagSet = true,
         )
 
         @Provides
