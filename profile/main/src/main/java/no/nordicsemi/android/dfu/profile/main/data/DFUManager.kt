@@ -70,7 +70,17 @@ internal class DFUManager @Inject constructor(
             if (settings.disableResume) {
                 disableResume()
             }
-            if (!settings.mtuRequestEnabled) {
+            if (settings.mtuRequestEnabled) {
+                // Since Android 14, Android always requests ATT MTU = 517.
+                // This is the default value in the library.
+                // However, since version 2.12 setMtu(...) also sets "explicit" DFU for Legacy DFU.
+                // Without calling this method the MTU will not be requested for Legacy DFU.
+                //
+                // Note: Set this to 516 to enable MTU request also on some phones that we
+                //       suspect of having an issue with Data Length Extension, like Samsung A8 and
+                //       Samsung Tab A8.
+                setMtu(517)
+            } else {
                 disableMtuRequest()
             }
 
