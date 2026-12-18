@@ -123,9 +123,10 @@ internal class DFUViewModel @Inject constructor(
                             ?.also { progressEntityWithError ->
                                 _state.value = _state.value.copy(progressViewEntity = progressEntityWithError)
                             }
-                        analytics.logEvent(DFUErrorEvent(status.key))
+                        analytics.logEvent(DFUErrorEvent(status.key, status.code))
                     }
                     is InvalidFile -> {
+                        analytics.logEvent(FileExpiredEvent)
                         _state.value = _state.value.copy(
                             fileViewEntity = NotSelectedFileViewEntity(isRunning = false, isError = true),
                             progressViewEntity = DFUProgressViewEntity.createBootloaderStage().status.createErrorStage("Access to the file expired. Please select the file again.")
