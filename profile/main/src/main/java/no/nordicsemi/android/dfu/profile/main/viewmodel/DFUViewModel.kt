@@ -93,7 +93,7 @@ internal class DFUViewModel @Inject constructor(
 
         repository.data
             .mapNotNull { it as? DfuState.InProgress }
-            .mapNotNull { it.status }
+            .map { it.status }
             .onEach { status ->
                 when (status) {
                     is Starting -> {
@@ -123,9 +123,10 @@ internal class DFUViewModel @Inject constructor(
                             ?.also { progressEntityWithError ->
                                 _state.value = _state.value.copy(progressViewEntity = progressEntityWithError)
                             }
-                        analytics.logEvent(DFUErrorEvent(status.key))
+                        analytics.logEvent(DFUErrorEvent(status.key, status.code))
                     }
                     is InvalidFile -> {
+                        analytics.logEvent(FileExpiredEvent)
                         _state.value = _state.value.copy(
                             fileViewEntity = NotSelectedFileViewEntity(isRunning = false, isError = true),
                             progressViewEntity = DFUProgressViewEntity.createBootloaderStage().status.createErrorStage("Access to the file expired. Please select the file again.")
@@ -183,9 +184,11 @@ internal class DFUViewModel @Inject constructor(
         }
     }
 
-    private fun onInstallButtonClick() = _state.value.settings?.let {
-        analytics.logEvent(InstallationStartedEvent)
-        repository.launch(it)
+    private fun onInstallButtonClick() {
+        _state.value.settings?.let {
+            analytics.logEvent(InstallationStartedEvent)
+            repository.launch(it)
+        }
     }
 
     private fun onZipFileSelected(uri: Uri) {
@@ -210,8 +213,6 @@ internal class DFUViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        super.onCleared()
-
         if (!repository.isRunning()) {
             repository.release()
         }

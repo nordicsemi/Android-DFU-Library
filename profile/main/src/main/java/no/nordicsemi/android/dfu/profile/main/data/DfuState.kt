@@ -55,4 +55,4 @@ internal data class Uploading(
 
 internal data object Completed : DfuProgress()
 internal data object Aborted : DfuProgress()
-internal data class Error(val key: String, val message: String?) : DfuProgress()
+internal data class Error(val key: String, val message: String?, val code: Int) : DfuProgress()

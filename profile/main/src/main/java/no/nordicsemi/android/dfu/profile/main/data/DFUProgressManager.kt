@@ -95,7 +95,7 @@ internal class DFUProgressManager @Inject constructor(
             DfuBaseService.ERROR_REMOTE_TYPE_SECURE or SecureDfuError.INSUFFICIENT_RESOURCES -> context.getString(R.string.dfu_error_insufficient_resources)
             else -> message
         }
-        status.value = DfuState.InProgress(Error(message!!, betterMessage))
+        status.value = DfuState.InProgress(Error(message!!, betterMessage, error or errorType))
     }
 
     fun registerListener() {

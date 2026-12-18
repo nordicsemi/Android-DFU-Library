@@ -45,6 +45,7 @@ class DfuAnalytics @Inject constructor(
         when (event) {
             AppOpenEvent,
             HandleDeepLinkEvent,
+            FileExpiredEvent,
             InstallationStartedEvent,
             ResetSettingsEvent,
             DFUAbortedEvent,

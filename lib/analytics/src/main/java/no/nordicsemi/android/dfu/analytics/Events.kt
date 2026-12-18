@@ -39,7 +39,14 @@ private data object  FirebaseParam {
     const val IS_ENABLED = "is_enabled"
     const val VALUE = "value"
     const val SIZE_BYTES = "size_in_bytes"
+    const val ERROR_CODE = "error_code"
+
+    /** Max length of a string parameter value accepted by Firebase Analytics. */
+    const val MAX_LENGTH = 100
 }
+
+/** Booleans are sent as strings, as Firebase Analytics does not support them as parameter values. */
+private fun Boolean.asParam() = this.toString()
 
 sealed interface DfuEvent {
     val eventName: String
@@ -81,11 +88,19 @@ data object DFUAbortedEvent : DFUResultEvent {
 }
 
 class DFUErrorEvent(
-    private val errorMessage: String
+    private val errorMessage: String,
+    private val errorCode: Int,
 ) : DFUResultEvent {
     override val eventName: String = "DFU_ERROR_RESULT"
 
-    fun createBundle() = bundleOf(FirebaseParam.MESSAGE to errorMessage)
+    fun createBundle() = bundleOf(
+        FirebaseParam.MESSAGE to errorMessage.take(FirebaseParam.MAX_LENGTH),
+        FirebaseParam.ERROR_CODE to errorCode.toLong(),
+    )
+}
+
+data object FileExpiredEvent : DfuEvent {
+    override val eventName: String = "FILE_EXPIRED"
 }
 
 sealed interface DFUSettingsChangeEvent : DfuEvent {
@@ -95,65 +110,65 @@ sealed interface DFUSettingsChangeEvent : DfuEvent {
 class PacketsReceiptNotificationSettingsEvent(private val isEnabled: Boolean) : DFUSettingsChangeEvent {
     override val eventName: String = "PACKETS_RECEIPT_CHANGE_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled)
+    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled.asParam())
 }
 
 class NumberOfPacketsSettingsEvent(private val numberOfPackets: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "NUMBER_OF_PACKETS_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to numberOfPackets)
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to numberOfPackets.toLong())
 }
 
 class PrepareDataObjectDelaySettingsEvent(private val delay: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "PREPARE_DATA_OBJECT_DELAY_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay)
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay.toLong())
 }
 
 class ExecuteInitDelaySettingsEvent(private val delay: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "EXECUTE_INIT_DELAY_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay)
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay.toLong())
 }
 
 class RebootTimeSettingsEvent(private val rebootTime: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "REBOOT_TIME_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to rebootTime)
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to rebootTime.toLong())
 }
 
 class ScanTimeoutSettingsEvent(private val scanTimeout: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "SCAN_TIMEOUT_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to scanTimeout)
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to scanTimeout.toLong())
 }
 
 class MtuRequestChangedSettingsEvent(private val enabled: Boolean) : DFUSettingsChangeEvent {
     override val eventName: String = "MTU_CHANGED"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to enabled)
+    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to enabled.asParam())
 }
 
 class KeepBondSettingsEvent(private val isEnabled: Boolean) : DFUSettingsChangeEvent {
     override val eventName: String = "KEEP_BOND_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled)
+    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled.asParam())
 }
 
 class ExternalMCUSettingsEvent(private val isEnabled: Boolean) : DFUSettingsChangeEvent {
     override val eventName: String = "EXTERNAL_MCU_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled)
+    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled.asParam())
 }
 
 class DisableResumeSettingsEvent(private val isEnabled: Boolean) : DFUSettingsChangeEvent {
     override val eventName: String = "DISABLE_RESUME_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled)
+    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled.asParam())
 }
 
 class ForceScanningSettingsEvent(private val isEnabled: Boolean) : DFUSettingsChangeEvent {
     override val eventName: String = "FORCE_SCANNING_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled)
+    override fun createBundle() = bundleOf(FirebaseParam.IS_ENABLED to isEnabled.asParam())
 }
