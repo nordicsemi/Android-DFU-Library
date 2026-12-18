@@ -93,7 +93,7 @@ internal class DFUViewModel @Inject constructor(
 
         repository.data
             .mapNotNull { it as? DfuState.InProgress }
-            .mapNotNull { it.status }
+            .map { it.status }
             .onEach { status ->
                 when (status) {
                     is Starting -> {
@@ -184,9 +184,11 @@ internal class DFUViewModel @Inject constructor(
         }
     }
 
-    private fun onInstallButtonClick() = _state.value.settings?.let {
-        analytics.logEvent(InstallationStartedEvent)
-        repository.launch(it)
+    private fun onInstallButtonClick() {
+        _state.value.settings?.let {
+            analytics.logEvent(InstallationStartedEvent)
+            repository.launch(it)
+        }
     }
 
     private fun onZipFileSelected(uri: Uri) {
@@ -211,8 +213,6 @@ internal class DFUViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        super.onCleared()
-
         if (!repository.isRunning()) {
             repository.release()
         }
