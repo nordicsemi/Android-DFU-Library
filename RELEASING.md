@@ -11,9 +11,9 @@ There are no unit tests in the project (yet), so the workflow does not run any.
 1. Merge everything that should be released to `main`.
 2. Open **Actions → Release → Run workflow**.
 3. Choose the branch in **Use workflow from**, e.g. `main`.
-4. Enter the **version**, e.g. `2.11.1`. Untick **Deploy** to skip deploying the app to Google Play
-   (it is ticked by default). To try the release first, tick **Dry run** (see [Dry run](#dry-run)).
-   Run the workflow.
+4. Enter the **version**, e.g. `2.11.1`, and choose the **Release type** (see
+   [Release types](#release-types)). To try the release first, tick **Dry run**
+   (see [Dry run](#dry-run)). Run the workflow.
 
 The workflow runs in stages. Each one is a job that depends on the previous one, so the graph of the
 run shows which stage failed:
@@ -28,9 +28,9 @@ run shows which stage failed:
    * **Publish** builds the tag, publishes the library and releases the staging repository on
      Maven Central.
    * **Deploy** builds the signed app bundle from the tag and uploads it to the Internal track of
-     Google Play using Fastlane (`bundle exec fastlane deployInternal`). It is skipped when
-     **Deploy** is unticked.
-5. **GitHub release.** Runs when **Publish** succeeded and **Deploy** succeeded or was skipped. It creates
+     Google Play using Fastlane (`bundle exec fastlane deployInternal`).
+   Depending on the [release type](#release-types), one of them may be skipped.
+5. **GitHub release.** Runs when **Publish** and **Deploy** succeeded or were skipped. It creates
    the GitHub release for the tag, with the notes generated from the pull requests merged since the
    previous tag. Versions with a suffix, e.g. `2.12.0-beta01`, are marked as pre-releases.
 
@@ -44,6 +44,25 @@ After the workflow finished:
 * edit the release notes of the GitHub release, if needed.
 
 The `README.md` does not contain the version of the library, it is shown by the badge at the top.
+
+## Release types
+
+| Release type | Version | Docs | Publish (Maven Central) | Deploy (Google Play) | GitHub release |
+|---|---|---|---|---|---|
+| **library and app** (default) | `2.11.1` | yes | yes | yes | latest |
+| **library only** | `2.11.1` | yes | yes | skipped | latest |
+| **app only** | `2.11.1.1` | skipped | skipped | yes | not marked as latest |
+
+An **app only** release is made when the app has to be released again, e.g. after a change in the
+analytics or a fix in the app, and the library has not changed. Its version has a 4th number: the
+first three are the version of the library that was released last, e.g. `2.11.1.1` is the first
+app only release after the library `2.11.1`, `2.11.1.2` the second. The workflow checks that the tag
+`2.11.1` exists. The library, its documentation and its tags are not touched, and the GitHub release is
+not marked as the latest one, so `2.11.1` stays the latest release of the library.
+
+The version name of the app is used by Firebase and Google Analytics, where the build number is not
+shown. Do not release the app with a version name that was already released, e.g. from Android Studio
+without a new tag. Use the workflow, so every release has its own tag and version name.
 
 ## Dry run
 
@@ -104,5 +123,7 @@ from `Gemfile` and `Gemfile.lock`, and runs it with `bundle exec`. To update Fas
   or use a new version.
 * **Docs: the push was rejected.** The branch changed during the release, or it is protected and
   does not allow pushes from GitHub Actions. Run the workflow again.
+* **Check: the library version was not released.** An app only release, e.g. `2.11.1.1`, is based on
+  a released library version, `2.11.1`. Use a version that exists, or make a full release first.
 * **Publish or Deploy failed.** Use **Re-run failed jobs**. The tag is built again. The other one of
   the two is not repeated if it succeeded.
