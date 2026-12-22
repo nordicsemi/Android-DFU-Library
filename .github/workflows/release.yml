@@ -1,4 +1,6 @@
 name: Release
+# The title of the run in the list of runs, e.g. "Release 2.12.1.1 (app only) [dry run]".
+run-name: Release ${{ inputs.version }} (${{ inputs.release-type }})${{ inputs.dry-run && ' [dry run]' || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -78,6 +80,27 @@ jobs:
               exit 1
             fi
           fi
+      # Shows the parameters of the release at the top of the page of the run.
+      - shell: bash
+        run: |
+          case "$RELEASE_TYPE" in
+            "library and app") steps="Docs, Tag, Publish (Maven Central), Deploy (Google Play), GitHub release" ;;
+            "library only")    steps="Docs, Tag, Publish (Maven Central), GitHub release" ;;
+            "app only")        steps="Tag, Deploy (Google Play), GitHub release (not the latest)" ;;
+          esac
+          {
+            echo "## Release $RELEASE_VERSION"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Version | \`$RELEASE_VERSION\` |"
+            echo "| Release type | $RELEASE_TYPE |"
+            echo "| Branch | \`$BRANCH\` |"
+            echo "| Dry run | $DRY_RUN |"
+            echo "| Stages | $steps |"
+            echo
+            echo "Version $RELEASE_VERSION is valid and the tag is free: the checks passed."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   docs:
     name: Docs
