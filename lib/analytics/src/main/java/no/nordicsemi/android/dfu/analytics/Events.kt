@@ -45,7 +45,10 @@ private data object  FirebaseParam {
     const val MAX_LENGTH = 100
 }
 
-/** Booleans are sent as strings, as Firebase Analytics does not support them as parameter values. */
+/**
+ * Parameters registered as custom dimensions in GA4 are sent as strings (booleans and numbers alike).
+ * Only `size_in_bytes`, which is a custom metric, is sent as a number.
+ */
 private fun Boolean.asParam() = this.toString()
 
 sealed interface DfuEvent {
@@ -95,7 +98,7 @@ class DFUErrorEvent(
 
     fun createBundle() = bundleOf(
         FirebaseParam.MESSAGE to errorMessage.take(FirebaseParam.MAX_LENGTH),
-        FirebaseParam.ERROR_CODE to errorCode.toLong(),
+        FirebaseParam.ERROR_CODE to errorCode.toString(),
     )
 }
 
@@ -116,31 +119,31 @@ class PacketsReceiptNotificationSettingsEvent(private val isEnabled: Boolean) : 
 class NumberOfPacketsSettingsEvent(private val numberOfPackets: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "NUMBER_OF_PACKETS_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to numberOfPackets.toLong())
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to numberOfPackets.toString())
 }
 
 class PrepareDataObjectDelaySettingsEvent(private val delay: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "PREPARE_DATA_OBJECT_DELAY_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay.toLong())
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay.toString())
 }
 
 class ExecuteInitDelaySettingsEvent(private val delay: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "EXECUTE_INIT_DELAY_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay.toLong())
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to delay.toString())
 }
 
 class RebootTimeSettingsEvent(private val rebootTime: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "REBOOT_TIME_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to rebootTime.toLong())
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to rebootTime.toString())
 }
 
 class ScanTimeoutSettingsEvent(private val scanTimeout: Int) : DFUSettingsChangeEvent {
     override val eventName: String = "SCAN_TIMEOUT_EVENT"
 
-    override fun createBundle() = bundleOf(FirebaseParam.VALUE to scanTimeout.toLong())
+    override fun createBundle() = bundleOf(FirebaseParam.VALUE to scanTimeout.toString())
 }
 
 class MtuRequestChangedSettingsEvent(private val enabled: Boolean) : DFUSettingsChangeEvent {
